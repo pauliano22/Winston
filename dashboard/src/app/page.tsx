@@ -69,6 +69,7 @@ export default function Home() {
   }, [userId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- re-fetches when auth/userId changes; no cascading render here
     fetchBudgets();
   }, [fetchBudgets]);
 
