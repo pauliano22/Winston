@@ -69,6 +69,7 @@ export default function Home() {
   }, [userId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional fetch-on-mount/auth-change, not a derived-state computation
     fetchBudgets();
   }, [fetchBudgets]);
 
