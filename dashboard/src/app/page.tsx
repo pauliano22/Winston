@@ -69,6 +69,9 @@ export default function Home() {
   }, [userId]);
 
   useEffect(() => {
+    // Intentional fetch-on-mount; the new react-hooks/set-state-in-effect
+    // rule (picked up with the eslint-config-next bump) flags this pattern.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchBudgets();
   }, [fetchBudgets]);
 
