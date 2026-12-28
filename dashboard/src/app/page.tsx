@@ -69,6 +69,9 @@ export default function Home() {
   }, [userId]);
 
   useEffect(() => {
+    // Fetch-on-mount: fetchBudgets sets loading/error state before its first
+    // await, which is intentional here and not a cascading-render issue.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchBudgets();
   }, [fetchBudgets]);
 
