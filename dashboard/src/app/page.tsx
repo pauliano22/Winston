@@ -3,9 +3,6 @@
 import { useAuth } from "@clerk/nextjs";
 import { useEffect, useState, useCallback } from "react";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://3.144.134.48:8000";
-const API_KEY = process.env.NEXT_PUBLIC_WINSTON_API_KEY || "change-me-before-production";
-
 type Project = {
   project_id: string;
   balance: number;
@@ -53,9 +50,7 @@ export default function Home() {
     setLoading(true);
     setFetchError(null);
     try {
-      const res = await fetch(`${API}/v1/admin/budgets`, {
-        headers: { "X-Winston-API-Key": API_KEY, "X-Clerk-User-Id": userId },
-      });
+      const res = await fetch("/api/admin/budgets");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: Project[] = await res.json();
       setProjects(data.sort((a, b) => a.project_id.localeCompare(b.project_id)));
@@ -82,9 +77,9 @@ export default function Home() {
     setSubmitting(true);
     setSubmitStatus(null);
     try {
-      const res = await fetch(`${API}/v1/admin/budgets`, {
+      const res = await fetch("/api/admin/budgets", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Winston-API-Key": API_KEY, "X-Clerk-User-Id": userId ?? "" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ project_id: projectId.trim(), amount: parsed }),
       });
       if (!res.ok) {
@@ -176,8 +171,8 @@ export default function Home() {
 
           {fetchError ? (
             <div className="rounded-lg border border-red-900 bg-red-950/40 px-4 py-3 text-sm text-red-400">
-              Failed to load budgets: {fetchError}. Is the proxy running at{" "}
-              <code className="font-mono text-xs">{API}</code>?
+              Failed to load budgets: {fetchError}. Is the Winston proxy
+              running and reachable from this server?
             </div>
           ) : loading ? (
             <div className="rounded-lg border border-zinc-800 bg-zinc-900">
